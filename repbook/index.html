@@ -5,15 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- ============================================================
      COACH CONFIG, edit these for a new coach:
-     1. <title> below and the two name metas
+     1. the page title below, the two name metas and the og block
      2. CFG.appUrl in the script at the bottom (their /exec link)
      3. manifest.webmanifest (name + short_name)
      4. sw.js cache name (use the folder name)
      5. the 5 icon png files if they want their own logo
+     NOTE: keep tag markup out of this comment. Chat link
+     scrapers regex the raw page and can print it as the title.
      ============================================================ -->
 <title>Rep Book</title>
 <meta name="apple-mobile-web-app-title" content="Rep Book">
 <meta name="application-name" content="Rep Book">
+<meta name="description" content="Rep Book training app. Log your sets, see your plan, check in.">
+<meta property="og:title" content="Rep Book">
+<meta property="og:description" content="Log your sets, see your plan, check in.">
+<meta property="og:image" content="https://coachbeacon.github.io/coachapp/repbook/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
@@ -23,7 +29,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   html, body { height: 100%; margin: 0; background: #0a0c0f; }
-  body { display: flex; flex-direction: column; padding-top: max(0px, calc(env(safe-area-inset-top, 0px) - 8px)); }
+  body { display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
   iframe { flex: 1; width: 100%; border: 0; display: block; }
   #splash {
     position: fixed; inset: 0; z-index: 5; background: #0a0c0f;
@@ -55,7 +61,7 @@
   <b id="spName">Rep Book</b>
   <span class="dots">loading your plan...</span>
 </div>
-<iframe id="app" title="App" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"></iframe>
+<iframe id="app" title="App" allow="autoplay"></iframe>
 <script>
   var CFG = {
     name: "Rep Book",

@@ -2,7 +2,7 @@
    shell (this folder's files) available instantly. The app itself
    lives inside the Google iframe and is never cached here.
    NEW COACH: change the cache prefix to the folder name. */
-var CACHE = "repbook-v3";
+var CACHE = "repbook-v2";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.png"];
 
 self.addEventListener("install", function (e) {
